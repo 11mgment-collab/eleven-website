@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Eleven Management | Korean Web Novel &amp; Webtoon Rights Agency</title>
+<meta name="description" content="Eleven Management licenses Korean web novels and webtoons to publishers abroad. Browse romance, fantasy and BL titles, read samples and ask about rights.">
+<!-- Search engine ownership checks (2026-12-01): paste the code from each site into content="" -->
+<meta name="google-site-verification" content="">
+<meta name="naver-site-verification" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700&display=swap">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{color-scheme:light only}
+/* Layout follows rsmedia.kr: promo bar, header with search, banner slider, genre tabs over a cover grid, quick links, gray footer. Covers open a detail view (#title-N). 2026-11-26: list rows like Royal Road (views, episodes, licensed) and a Korean 10-chapter reader (#read-N). */
+:root{--accent:#C8553D;--bg:#FFFFFF;--band:#F4F4F4;--ink:#222;--txt:#666;--line:#DDDDDD;--dark:#222;--onDark:#FFF;--tbcBg:#FFF6CC;--tbcLine:#E8C64A;--tbcTxt:#6B5600;
+--pa:#FCE8EC;--pb:#E6F0FB;--font:"Geist","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--serif:var(--font);--read:"Noto Serif KR",Georgia,serif}
+/* 2026-11-30 font change at JY's request: titles in Playfair Display / Noto Serif KR, body in IBM Plex Sans KR, reader text in Noto Serif KR. */
+/* 2026-12-01: Geist (Vercel-style clean sans) everywhere, tight headings. */
+.logo,.slide h2,.row h3,.reader h1,.dinfo h1,.text h2,footer .fl{font-family:var(--serif);letter-spacing:-.02em}
+.logo{font-weight:700}.slide h2{font-size:34px;font-weight:600}.row h3{font-weight:600}.dinfo h1{font-weight:600}
+.text{font-family:var(--read);font-weight:500}
+nav ul,.tabs button,.btn,.scta,.req,.smeta dt,.stats b{letter-spacing:.01em}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--font);font-size:14px;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.in{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tbc{background:var(--tbcBg);border:1px dashed var(--tbcLine);color:var(--tbcTxt);padding:0 6px;border-radius:3px;font-size:12px;white-space:nowrap}
+
+/* promo bar */
+.promo{background:#F7F7F7;border-bottom:1px solid var(--line);font-size:12px;color:#888}
+.promo .in{display:flex;justify-content:space-between;align-items:center;gap:16px;height:34px}
+.promo b{font-weight:400;color:var(--ink)}
+
+/* header */
+header{border-bottom:1px solid var(--line);background:var(--bg)}
+.hd{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;height:84px}
+.logo{font-weight:800;font-size:24px;letter-spacing:.02em;color:var(--ink);white-space:nowrap}
+.logo span{font-weight:400;font-size:13px;letter-spacing:.2em;margin-left:6px;color:var(--txt)}
+nav ul{list-style:none;margin:0;padding:0;display:flex;justify-content:center;gap:34px;font-size:16px;font-weight:700;color:var(--ink)}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.search{display:flex;border:2px solid var(--dark)}
+.search input{border:0;outline:0;width:170px;padding:8px 10px;font:inherit;background:transparent;color:var(--ink)}
+.search button{border:0;background:var(--dark);color:var(--onDark);width:40px;display:grid;place-items:center;cursor:pointer}
+.menu{display:none;background:none;border:0;color:var(--ink);cursor:pointer;padding:6px}
+
+/* hero slider */
+.hero{background:var(--band);padding:30px 0}
+.slider{position:relative;max-width:960px;margin:0 auto}
+.slides{overflow:hidden}
+.track{display:flex;transition:transform .5s ease}
+.slide{flex:0 0 100%;display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:center;background:var(--bg);padding:28px 40px;min-height:320px}
+.slide .art{aspect-ratio:3/4;background-color:var(--c);border-radius:2px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.slide .tag{display:inline-block;border:1px solid var(--ink);color:var(--ink);font-size:12px;padding:2px 8px;margin-bottom:12px}
+.slide h2{margin:0 0 10px;font-size:28px;line-height:1.25;color:var(--ink)}
+.slide p{margin:0}
+.smeta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;margin:20px 0 18px;padding-top:18px;border-top:1px solid var(--line)}
+.smeta dt{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--txt)}
+.smeta dd{margin:2px 0 0;font-size:16px;font-weight:700;color:var(--ink)}
+.scta{display:inline-block;background:var(--accent);color:#fff;font-size:13px;font-weight:700;padding:9px 16px}
+@media (max-width:600px){.smeta{gap:8px 14px;margin:12px 0}.smeta dd{font-size:13px}.scta{display:none}}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.arr.prev{left:-56px}.arr.next{right:-56px}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}
+.dots button[aria-current="true"]{background:var(--dark);width:22px;border-radius:5px}
+
+/* genre tabs + covers */
+.list{padding:44px 0 20px}
+.tabs{display:grid;grid-template-columns:repeat(8,1fr);border-left:1px solid var(--line)}
+.tabs button{font:inherit;font-size:14px;color:var(--txt);background:var(--bg);border:1px solid var(--line);border-left:0;padding:13px 4px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--dark);border-color:var(--dark);color:var(--onDark);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:28px 22px;margin-top:28px}
+.cover{margin:0;aspect-ratio:3/4;background:var(--c);border-radius:2px;position:relative;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.cover:hover{transform:translateY(-3px);transition:transform .2s}
+.cover span{position:absolute;left:8px;top:8px;font-size:11px;background:rgba(255,255,255,.85);color:#333;padding:1px 6px;border-radius:2px}
+
+.cover{display:block;cursor:pointer;border:0;padding:0;width:100%;background-size:cover;background-position:center}
+.cover:focus-visible{outline:3px solid var(--dark);outline-offset:3px}
+/* list view (Royal Road-style rows): cover, title, tags, stats, read button */
+.rows{margin-top:24px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:96px 1fr;gap:20px;padding:20px 4px;border-bottom:1px solid var(--line)}
+.row .cover{aspect-ratio:3/4}
+.row h3{margin:0 0 8px;font-size:20px;line-height:1.3}
+.row h3 a{color:var(--accent)}
+.row h3 a:hover{text-decoration:underline}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px}
+.chips span{background:#5B6B82;color:#fff;font-size:12px;padding:2px 7px;border-radius:2px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px;max-width:640px;margin:0 0 14px;font-size:13px;color:var(--ink)}
+.stats div{display:flex;gap:8px;align-items:center;min-width:0}
+.stats svg{flex:none;color:#5B6B82}
+.stats b{font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:8px 14px;border:1px solid var(--dark);color:var(--ink);background:var(--bg)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (max-width:600px){.row{grid-template-columns:72px 1fr;gap:14px}.row h3{font-size:16px}.stats{grid-template-columns:1fr}}
+/* reader: Korean free chapters */
+.reader .rbody{max-width:720px;padding-top:32px;padding-bottom:72px}
+.reader h1{font-size:26px;margin:0 0 6px;color:var(--ink)}
+.reader .note{color:var(--txt);margin:0 0 20px}
+.chs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+.chs button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px;cursor:pointer}
+.chs button[aria-current="true"]{background:var(--dark);color:var(--onDark);border-color:var(--dark)}
+#dRead{padding:13px 24px;font-size:15px;margin:0 0 0 4px;vertical-align:top}
+.text{font-size:17px;line-height:1.9;color:var(--ink);min-height:200px}
+.text p{margin:0 0 1.1em}.text h2{font-size:20px;margin:0 0 16px}
+/* detail view: opens when a cover is clicked */
+.detail{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;display:none}
+.detail.on{display:block}
+.detail .bar{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg)}
+.detail .bar .in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.back{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;padding:8px 14px;cursor:pointer}
+.dbody{display:grid;grid-template-columns:300px 1fr;gap:48px;padding-top:48px;padding-bottom:72px}
+.dcover{aspect-ratio:3/4;background:var(--c);background-size:cover;background-position:center;border-radius:2px;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.dinfo h1{margin:6px 0 18px;font-size:32px;line-height:1.25;color:var(--ink)}
+.dtags{display:flex;gap:6px;flex-wrap:wrap}
+.dtags span{border:1px solid var(--ink);color:var(--ink);font-size:12px;padding:2px 8px}
+.dl{display:grid;grid-template-columns:150px 1fr;border-top:2px solid var(--dark);margin:0 0 24px}
+.dl dt,.dl dd{margin:0;padding:12px 4px;border-bottom:1px solid var(--line)}
+.dl dt{color:var(--ink);font-weight:700}
+.dinfo h2{font-size:16px;color:var(--ink);margin:0 0 8px}
+.dinfo p{margin:0 0 24px}
+.req{display:inline-block;background:var(--dark);color:var(--onDark);padding:13px 26px;font-weight:700}
+@media (max-width:760px){.dbody{grid-template-columns:1fr;gap:24px;padding-top:24px;padding-bottom:56px}.dcover{max-width:240px;margin:0 auto}.dinfo h1{font-size:24px}.dl{grid-template-columns:110px 1fr}}
+
+.item{display:block;min-width:0}
+.item:hover .cover{transform:translateY(-3px);transition:transform .2s}
+.cap{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:10px;font-size:14px;line-height:1.4;color:var(--ink);font-weight:600}
+@media (max-width:600px){.cap{font-size:12px;margin-top:7px}}
+
+/* quick links */
+.quick{padding:28px 0 56px}
+.qrow{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line)}
+.qrow a{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 8px;border-left:1px solid var(--line);color:var(--ink);font-weight:700}
+.qrow a:first-child{border-left:0}
+.qrow a:hover{background:var(--band)}
+
+/* footer */
+footer{background:var(--band);padding:32px 0 40px;font-size:13px;line-height:1.9}
+footer .fl{font-weight:800;color:var(--ink);font-size:16px;margin-bottom:8px}
+footer p{margin:0}
+.top{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12);opacity:0;pointer-events:none;transition:opacity .2s}
+.top.on{opacity:1;pointer-events:auto}
+
+@media (max-width:1000px){
+  .grid{grid-template-columns:repeat(4,1fr)}
+  .arr{display:none}
+  nav ul{gap:20px}
+}
+@media (max-width:860px){
+  .hd{grid-template-columns:1fr auto;height:64px}
+  nav{grid-column:1/-1;display:none;padding-bottom:12px}
+  nav.open{display:block}
+  nav ul{flex-direction:column;gap:12px}
+  .search{display:none}
+  .menu{display:block}
+  .tabs{grid-template-columns:repeat(4,1fr)}
+
+}
+@media (max-width:600px){
+  .promo .lead{display:none}
+  .promo .in{justify-content:center}
+  .slide{grid-template-columns:110px 1fr;gap:16px;padding:16px;min-height:0}
+  .slide h2{font-size:19px}
+  .slide p{font-size:13px}
+  .grid{grid-template-columns:repeat(3,1fr);gap:18px 12px}
+  .qrow{grid-template-columns:repeat(5,1fr)}
+  .qrow a{font-size:11px;padding:14px 2px;gap:6px}
+  .qrow svg{width:22px;height:22px}
+  .tabs button{font-size:13px}
+}
+@media (max-width:380px){.grid{grid-template-columns:repeat(2,1fr)}}
+
+/* about + contact (2026-12-01) */
+.eyebrow{margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.about{padding:72px 0;border-top:1px solid var(--line)}
+.about-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:56px}
+.about h2,.contact h2{margin:0;font-size:36px;line-height:1.15;letter-spacing:-.02em;font-weight:600;color:var(--ink)}
+.about .lead{margin:0 0 14px;font-size:18px;line-height:1.6;color:var(--ink)}
+.about-body>p{margin:0 0 14px;font-size:15px;line-height:1.7}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts b{display:block;font-size:34px;font-weight:600;letter-spacing:-.02em;color:var(--ink);line-height:1.1}
+.facts span{display:block;margin-top:6px;font-size:13px;line-height:1.45}
+.does{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.does li{display:grid;grid-template-columns:140px 1fr;gap:12px;font-size:14px}
+.does b{color:var(--ink);font-weight:600}
+.contact{background:var(--band);padding:72px 0}
+.contact-in{max-width:760px;text-align:center}
+.contact .lead{margin:14px auto 28px;font-size:17px;line-height:1.6;max-width:560px}
+.mailrow{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.mailbtn{display:inline-flex;align-items:center;gap:10px;background:var(--dark);color:var(--onDark);font-size:18px;font-weight:600;padding:16px 26px;border-radius:999px}
+.mailbtn:hover{background:var(--accent)}
+.copybtn{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:14px 20px;cursor:pointer}
+.contact .small{margin:18px 0 0;font-size:13px}
+footer .foot{display:grid;gap:4px}
+footer .fl span{font-weight:400;font-size:12px;letter-spacing:.2em;margin-left:6px;color:var(--txt)}
+footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){.about{padding:48px 0}.about-in{grid-template-columns:1fr;gap:20px}.about h2,.contact h2{font-size:28px}.facts{grid-template-columns:1fr;gap:14px}.facts div{display:flex;align-items:baseline;gap:12px}.facts b{font-size:28px;min-width:56px}.facts span{margin:0}.does li{grid-template-columns:1fr;gap:2px}.contact{padding:52px 0}.mailbtn{font-size:16px;padding:14px 20px}}
+
+/* contact v2 (2026-12-01): big statement, 3 points, oversized email. Light background. */
+.cta{padding:96px 0 88px;background:#FAF8F5;border-top:1px solid var(--line)}
+.cta-h{margin:0 0 56px;font-size:clamp(40px,7vw,88px);line-height:1;letter-spacing:-.04em;font-weight:600;color:var(--ink)}
+.cta-h em{font-style:normal;color:var(--accent)}
+.cta-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
+.cta-grid>div{padding:24px 28px 28px 0}
+.cta-grid>div+div{padding-left:28px;border-left:1px solid var(--line)}
+.cta-grid .no{font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.08em}
+.cta-grid h3{margin:10px 0 8px;font-size:20px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.cta-grid p{margin:0;font-size:15px;line-height:1.6}
+.cta-mail{margin-top:64px;padding-top:28px;border-top:1px solid var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.cta-mail .lbl{width:100%;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.cta-mail .big{display:inline-flex;align-items:center;gap:14px;font-size:clamp(28px,5.2vw,64px);font-weight:600;letter-spacing:-.03em;color:var(--ink);background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 3px no-repeat;transition:background-size .35s,color .2s;padding-bottom:4px}
+.cta-mail .big:hover{color:var(--accent);background-size:100% 3px}
+.cta-mail .big svg{transition:transform .2s}.cta-mail .big:hover svg{transform:translateX(6px)}
+@media (max-width:760px){.cta{padding:64px 0}.cta-h{margin-bottom:36px}.cta-grid{grid-template-columns:1fr}.cta-grid>div,.cta-grid>div+div{padding:20px 0;border-left:0;border-bottom:1px solid var(--line)}.cta-mail{margin-top:40px}.cta-mail .big{font-size:26px;gap:8px}.cta-mail .big svg{width:24px;height:24px}}
+</style>
+<style id="palette">
+/* Palette "Cool sky" (2026-12-02, JY: cool feel + orange point; ref. Nike Seoul run page).
+   Base #F8FAFC cloud white, secondary #2C99D6 sky blue (thin lines, small accents only, never large fills),
+   point #F2711C orange (Rights enquiry buttons only). Text stays neutral charcoal #1E2329. */
+:root{--bg:#F8FAFC;--band:#EEF3F7;--ink:#1E2329;--dark:#1E2329;--sky:#2C99D6;--point:#F2711C;--accent:var(--sky);--line:#DCE3EA}
+header{border-bottom:2px solid var(--sky)}
+.promo{background:var(--bg)}
+.slide{background:#fff}
+.slide .tag{border-color:var(--sky);color:var(--sky);font-weight:600}
+.scta{background:#fff;color:var(--sky);border:1.5px solid var(--sky)}
+.search{border-color:var(--sky)}.search button{background:var(--sky)}
+.dots button[aria-current="true"]{background:var(--sky)}
+.tabs button[aria-selected="true"]{background:#fff;color:var(--sky);border-color:var(--line);box-shadow:inset 0 -3px 0 var(--sky)}
+nav a:hover{color:var(--sky)}
+.row h3 a{color:var(--ink)}.row h3 a:hover{color:var(--sky)}
+.btn.pri{background:var(--ink);border-color:var(--ink)}
+.eyebrow,.cta-grid .no{color:var(--sky)}.cta-h em{color:var(--sky)}
+.hd{grid-template-columns:auto 1fr auto auto}
+.rq,.req{display:inline-block;background:var(--point);color:#fff;font-weight:600;letter-spacing:.01em;white-space:nowrap}
+.rq{font-size:14px;padding:10px 18px;border-radius:2px}
+.rq:hover,.req:hover{filter:brightness(.93)}
+.rq.yt{display:inline-flex;align-items:center;gap:8px}
+@media (max-width:760px){.hd{grid-template-columns:1fr auto auto;gap:8px}.logo{font-size:20px}.logo span{font-size:11px;letter-spacing:.12em;margin-left:4px}.rq{font-size:12px;padding:7px 9px}}
+/* 2026-12-02 JY: fill the empty band around the featured slider with sky blue. */
+.hero{background:var(--sky)}
+.hero .arr{border-color:rgba(255,255,255,.6);background:#fff}
+.dots button{background:rgba(255,255,255,.5)}.hero .dots button[aria-current="true"]{background:#fff}
+.slide{box-shadow:0 10px 30px rgba(10,60,100,.18)}
+/* 2026-12-02 JY: photo-like sky (Nike Seoul run feel). sky-hero.jpg is generated in-house (no stock photo); clouds gather at the bottom. */
+.hero{background:#1E7FC8 url('sky-hero.jpg') center bottom/cover no-repeat;padding:44px 0 40px}
+.hero .dots button{background:rgba(255,255,255,.75);box-shadow:0 0 0 1px rgba(30,100,160,.35)}.hero .dots button[aria-current="true"]{background:var(--sky);box-shadow:none}
+.fmthead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 18px}
+.fmthead h2{margin:0;font-size:26px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.fmthead h2 small{font-size:14px;font-weight:500;color:var(--txt);margin-left:10px;letter-spacing:0}
+.soon{padding:64px 16px;text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.soon b{display:block;font-size:30px;font-weight:600;letter-spacing:-.02em;color:var(--sky);margin-bottom:10px}
+.soon p{margin:0 auto;max-width:460px;font-size:15px}.soon a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.fmthead a{font-size:13px;color:var(--sky);text-decoration:underline;text-underline-offset:3px}
+nav a.on{color:var(--sky);text-decoration:underline;text-underline-offset:6px}
+</style>
+
+<div class="promo"><div class="in">
+  <span class="lead">Korean web novel &amp; webtoon rights for overseas publishers</span>
+  <span>Rights enquiries <b><a href="mailto:11mgment@gmail.com" style="color:inherit">11mgment@gmail.com</a></b></span>
+</div></div>
+
+<header>
+  <div class="in hd">
+    <a class="logo" href="#">ELEVEN<span>MANAGEMENT</span></a>
+    <nav id="nav"><ul>
+      <li><a href="#novels" data-fmt="Web Novel">Web Novels</a></li>
+      <li><a href="#webtoons" data-fmt="Webtoon">Webtoons</a></li>
+      <li><a href="news.html">News</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+    <form class="search" role="search" onsubmit="return false">
+      <input type="search" placeholder="Search titles" aria-label="Search titles">
+      <button aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+    </form>
+    <!-- 2026-12-02 JY: Rights enquiry button replaced by YouTube (promote the channel; readers can watch title videos there). Channel URL pending from JY. -->
+    <a class="rq yt" id="ytBtn" href="#" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>YouTube</a>
+    <button class="menu" aria-label="Menu" aria-expanded="false" onclick="var n=document.getElementById('nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="in">
+    <div class="slider">
+      <div class="slides"><div class="track" id="track">
+        <a class="slide" href="#title-2"><div class="art" style="--c:#8C3B4A;background:url('covers/lout-of-counts-family.jpg') center/cover"></div><div><span class="tag">FEATURED</span><h2>Lout of Count's Family</h2><p>Licensed in Taiwan, Thailand, Russia and the USA.</p></div></a>
+        <a class="slide" href="#title-1"><div class="art" style="--c:#2E4A7D;background:url('covers/debut-or-die.jpg') center/cover"></div><div><span class="tag">FEATURED</span><h2>Debut or Die</h2><p>Blurb <span class="tbc">TBC</span></p></div></a>
+        <a class="slide" href="#title-27"><div class="art" style="--c:#2F6B5E;background:url('covers/lovely-runner.jpg') center/cover"></div><div><span class="tag">FEATURED</span><h2>Lovely Runner</h2><p>The original novel behind the hit 2024 K-drama.</p></div></a>
+      </div></div>
+      <button class="arr prev" aria-label="Previous" data-d="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button class="arr next" aria-label="Next" data-d="1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
+</section>
+
+<section class="list" id="list">
+  <div class="in">
+    <div class="fmthead" id="fmtHead" hidden><h2 id="fmtTitle"></h2><a href="#list" id="fmtAll">Show all formats</a></div>
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" aria-selected="false">Romance</button>
+      <button role="tab" aria-selected="false">Rom-Fantasy</button>
+      <button role="tab" aria-selected="false">Fantasy</button>
+      <button role="tab" aria-selected="false">Martial Arts</button>
+      <button role="tab" aria-selected="false">BL</button>
+    </div>
+    <div class="rows" id="grid"></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="in about-in">
+    <div>
+      <p class="eyebrow">About us</p>
+      <h2>Korean stories, licensed to the world.</h2>
+    </div>
+    <div class="about-body">
+      <p class="lead">Eleven Management is a Korean rights agency for web novels and webtoons. We work between Korean authors, platforms and publishers on one side and publishers abroad on the other, and we manage each deal on behalf of the rights holder.</p>
+      <p>Alongside licensing, we run lectures and support programs that help Korean content reach overseas readers.</p>
+      <div class="facts">
+        <div><b id="fTitles">38</b><span>Titles in our catalogue</span></div>
+        <div><b id="fLic">0</b><span>Titles already licensed abroad</span></div>
+        <div><b>5</b><span>Markets: Thailand, Russia, Taiwan, English, France</span></div>
+      </div>
+      <ul class="does">
+        <li><b>Title scouting</b>Titles matched to your market and list</li>
+        <li><b>Deals</b>Offers, negotiation and contracts</li>
+        <li><b>After signing</b>Materials, approvals, invoicing and royalties</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="in">
+    <p class="eyebrow">Contact</p>
+    <h2 class="cta-h">Any Korean story.<br>Any platform.<br><em>Just ask.</em></h2>
+    <div class="cta-grid">
+      <div><span class="no">01</span><h3>Specialist agency</h3><p>We export Korean web novels and webtoons, and nothing else. That focus is the whole business.</p></div>
+      <div><span class="no">02</span><h3>Our own originals</h3><p>We also develop and produce original content of our own, ready for partners abroad.</p></div>
+      <div><span class="no">03</span><h3>Any title, any platform</h3><p>Found a story on KakaoPage, Naver, Ridi or any other Korean platform? Send us the title. We can help you secure it.</p></div>
+    </div>
+    <div class="cta-mail">
+      <span class="lbl">Write to us</span>
+      <a class="big" href="mailto:11mgment@gmail.com?subject=Rights%20enquiry">11mgment@gmail.com<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <button class="copybtn" type="button" id="copyMail">Copy address</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="in foot">
+    <div class="fl">ELEVEN<span>MANAGEMENT</span></div>
+    <p>Korean web novel &amp; webtoon rights agency · Republic of Korea · <a href="mailto:11mgment@gmail.com">11mgment@gmail.com</a></p>
+    <p>© 2026 Eleven Management. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="bar"><div class="in">
+    <span class="logo">ELEVEN<span>MANAGEMENT</span></span>
+    <button class="back" id="back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>Back to list</button>
+  </div></div>
+  <div class="in dbody">
+    <div class="dcover" id="dCover"></div>
+    <div class="dinfo">
+      <div class="dtags" id="dTags"></div>
+      <h1 id="dTitle"></h1>
+      <dl class="dl" id="dList"></dl>
+      <h2>Synopsis</h2>
+      <p id="dSyn"></p>
+      <a class="req" href="#contact" id="dReq">Request rights information</a> <a class="btn pri" id="dRead" href="#">Read first 10 chapters</a>
+    </div>
+  </div>
+</div>
+<div class="detail reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="rTitle">
+  <div class="bar"><div class="in">
+    <span class="logo">ELEVEN<span>MANAGEMENT</span></span>
+    <button class="back" id="rBack"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>Back to list</button>
+  </div></div>
+  <div class="in rbody">
+    <h1 id="rTitle"></h1>
+    <p class="note" id="rNote"></p>
+    <div class="chs" id="rLang"></div>
+    <div class="chs" id="rChs"></div>
+    <div class="text" id="rText"></div>
+  </div>
+</div>
+<button class="top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 15 6-6 6 6"/></svg></button>
+
+<script>
+(function(){
+  // slider
+  var track=document.getElementById('track'),dots=document.getElementById('dots'),n=track.children.length,i=0,t;
+  for(var k=0;k<n;k++){var b=document.createElement('button');b.setAttribute('aria-label','Banner '+(k+1));b.dataset.i=k;dots.appendChild(b)}
+  function go(x){i=(x+n)%n;track.style.transform='translateX('+(-i*100)+'%)';[].forEach.call(dots.children,function(d,j){d.setAttribute('aria-current',j===i)});clearInterval(t);t=setInterval(function(){go(i+1)},5000)}
+  dots.onclick=function(e){if(e.target.dataset.i)go(+e.target.dataset.i)};
+  document.querySelectorAll('.arr').forEach(function(a){a.onclick=function(){go(i+ +a.dataset.d)}});
+  go(0);
+  // Title data. Fill in img (file path), title and the rest when the real info arrives. Anything unknown stays TBC.
+  var TBC='<span class="tbc">TBC</span>';
+  var pal=['#2E4A7D','#8C3B4A','#2F6B5E','#B07A3A','#4B3F72','#3E6E8E','#A24E6B','#5C7A3A','#7A4E2E','#1F3B5C','#C08A8A','#365E5A','#6B5B95','#9C6B3F','#2B5D7C','#874C62','#4F7D6A','#A3673B','#3C4F7A','#7E3F3F'];
+  var genres=['Romance','Rom-Fantasy','Fantasy','Martial Arts','BL'];
+  // Covers from website-covers/. Genres set 2026-11-26 at JY's request (first pass, JY to check). Format and missing English titles stay TBC.
+  // 2026-11-26: English titles from company files (brochure, invoices, Deepblend sheet) for (ruined-idol-life, my-mom, escaped-genius-mage, tamed-boss, hamster).
+  var DATA=[
+   ['debut-or-die','Debut or Die','','Fantasy'],
+   ['lout-of-counts-family',"Lout of Count's Family",'','Fantasy'],
+   ['the-villainess-is-a-marionette','The Villainess Is a Marionette','','Rom-Fantasy'],
+   ['roxana',"The Way to Protect the Female Lead's Older Brother",'','Rom-Fantasy'],
+   ['seiren',"The Siren: Becoming the Villain's Family",'','Rom-Fantasy'],
+   ['the-intensity-of-hate','The Intensity of Hate','','Rom-Fantasy'],
+   ['hey-villain',"Hey Villain, You're at the Wrong House!",'','Rom-Fantasy'],
+   ['knight-living-as-a-lady','How the Knight Lives as a Lady','','Rom-Fantasy'],
+   ['lydias-great-escape',"Lydia's Great Escape",'','Rom-Fantasy'],
+   ['return-of-8th-class-mage','The Return of 8th Class Mage','','Fantasy'],
+   ['extras-replay',"Extra's Replay",'','Fantasy'],
+   ['idol-who-never-fails','The Technique of an Idol Who Never Fails','','Fantasy'],
+   ['second-coming-of-gluttony','The Second Coming of Gluttony','','Fantasy'],
+   ['the-leveling-up-mage','The Leveling-Up Mage','','Fantasy'],
+   ['resurrection','Resurrection','','Fantasy'],
+   ['commuting-to-the-buddhas-world',"Commuting to the Buddha's World",'','Fantasy'],
+   ['queen-of-e-sport','Queen of E-Sport','','Romance'],
+   ['villain-hunter','Villain Hunter','','Fantasy'],
+   ['dungeon-diary','Dungeon Diary','','Fantasy'],
+   ['became-trash-in-dark-fantasy','I Became a Ruined Character in a Dark Fantasy','','Fantasy'],
+   ['ruined-idol-life','Saving a Failed Idol','','Fantasy'],
+   ['my-mom-is-my-constellation','My Mother Is My Constellation','','Fantasy'],
+   ['escaped-genius-mage','The Genius Wizard Who Escaped From Prison','','Fantasy'],
+   ['tamed-the-greatest-boss','I Tamed the Ultimate Boss','','Fantasy'],
+   ['dragon-poor','Dragon Poor','','Fantasy'],
+   ['northern-grand-dukes-hamster',"The Northern Duke's Hamster",'','BL'],
+   ['lovely-runner','Lovely Runner','','Romance'],
+   // Added 2026-11-26 from the Desktop. English titles from the company profile or AST emails; genres are a first pass from the covers, JY to check.
+   ['shadowy-ruler-lady','Shadowy Ruler Lady','','Rom-Fantasy'],
+   ['mother-of-the-main-character','I Became a Mother of the Main Character','','Rom-Fantasy'],
+   ['one-night-rule','One Night Rule','','Romance'],
+   ['the-lords-lady',"The Lord's Lady",'','Rom-Fantasy'],
+   ['dinner-of-the-returned-hero','Dinner of the Returned Hero','','Fantasy'],
+   ['pet-lady-in-waiting','Pet Lady-in-Waiting','','Rom-Fantasy'],
+   ['crown-princes-marriage-proposal',"Crown Prince's Marriage Proposal",'','Romance'],
+   ['my-pretty-friend','My Pretty Friend','','Romance'],
+   ['road-to-stardom','Road to Stardom','','Fantasy'],
+   ['after-the-exam-farmer','After the Exam, I Became a Farmer in a Game','','BL'],
+   ['the-secret-life-of-physician-hong','The Secret Life of Physician Hong','','Romance'],
+   // Added 2026-12-02 (JY sent the covers as PSD). English titles as used for the webtoon editions (MyAnimeList).
+   ['not-that-kind-of-talent',"I'm Not That Kind of Talent",'','Fantasy'],
+   ['seoul-station-necromancer',"Seoul Station's Necromancer",'','Fantasy']
+  ];
+  var TITLES=DATA.map(function(d,k){return {c:pal[k%pal.length],img:'covers/'+d[0]+'.jpg',title:d[1],format:d[2],genre:d[3],episodes:'',status:'',rights:'',syn:''}});
+  var EXTRA={'lout-of-counts-family':{rights:'Licensed in Taiwan, Thailand, Russia and the USA',licensed:'Taiwan, Thailand, Russia, English (USA)'},'knight-living-as-a-lady':{rights:'French edition coming soon',licensed:'France (coming soon)'},'lovely-runner':{fmtText:'Web novel (also adapted as a webtoon and a TV drama)',episodes:'104 episodes + side story',status:'Complete',rights:'Russian edition licensed (3 volumes)',licensed:'Russia',fmtShort:'TV drama original',syn:"When her favorite idol dies, a devoted fan wakes fifteen years in the past and races to rewrite his fate, and her own. The original novel behind the 2024 tvN drama <i>Lovely Runner</i>. Original web novel by Kim Bbang, published in Korea by Da Hyang."}};
+  TITLES.forEach(function(t,k){var e=EXTRA[DATA[k][0]];if(e)for(var x in e)t[x]=e[x]});
+  var MORE={"the-secret-life-of-physician-hong":{"episodes":"392","views":"22K (KakaoPage)","rating":"10.0","status":"Complete","fmtShort":"Historical romance","syn":"Hong Gye-dong, a genius physician who can see the thread of every person's lifespan, is secretly a woman disguised as a man. The one man whose thread she cannot see turns out to be the Crown Prince, and as his personal physician she is drawn into palace intrigue."},"one-night-rule":{"episodes":"62 (2 vols)","views":"1.6M (KakaoPage)","rating":"9.9","status":"Complete","en":1},"the-lords-lady":{"episodes":"82 (3 vols)","views":"36.1M (KakaoPage)","rating":"9.8","status":"Complete","en":1},"dinner-of-the-returned-hero":{"episodes":"335","views":"4.6M (KakaoPage)","rating":"9.5","status":"Complete","en":1},"my-girl-bong-soon":{"episodes":"87 (2 vols)","views":"16.3M (KakaoPage)","rating":"9.8","status":"Complete","en":1},"pet-lady-in-waiting":{"episodes":"95","views":"6.6M (KakaoPage)","rating":"9.8","status":"Complete","en":1},"crown-princes-marriage-proposal":{"episodes":"174","views":"39K (KakaoPage)","rating":"10.0","status":"Complete","en":1},"my-pretty-friend":{"episodes":"68 (2 vols)","views":"9.2M (KakaoPage)","rating":"9.8","status":"Complete"},"road-to-stardom":{"episodes":"331","views":"12.8M (KakaoPage)","rating":"9.8","status":"Complete","en":1},"after-the-exam-farmer":{"episodes":"93 (3 vols)","views":"631K (KakaoPage)","rating":"9.8","status":"Complete"},"shadowy-ruler-lady":{"episodes":"216","views":"22.1M (KakaoPage)","rating":"9.9","status":"Complete"},"mother-of-the-main-character":{"episodes":"221","views":"40.9M (KakaoPage)","rating":"10.0","status":"Complete"},"northern-grand-dukes-hamster":{"episodes":"129","views":"33K (KakaoPage)","rating":"10.0","status":"Complete"},"resurrection":{"episodes":"152","views":"522K (KakaoPage)","rating":"9.9","status":"Complete"},"my-mom-is-my-constellation":{"episodes":"317","views":"24.2M (KakaoPage)","rating":"9.9","status":"Complete"},"lout-of-counts-family":{"episodes":"1,457","views":"210M (KakaoPage)","rating":"10.0","status":"Ongoing"},"second-coming-of-gluttony":{"episodes":"599","views":"100M (KakaoPage)","rating":"9.8","status":"Complete"},"dungeon-diary":{"episodes":"319","views":"24.9M (KakaoPage)","rating":"9.7","status":"Complete"},"dragon-poor":{"episodes":"339","views":"46.1M (KakaoPage)","rating":"9.8","status":"Complete"},"the-leveling-up-mage":{"episodes":"250","views":"2.5M (KakaoPage)","rating":"8.6","status":"Complete"},"commuting-to-the-buddhas-world":{"episodes":"300","views":"639K (KakaoPage)","rating":"9.7","status":"Complete"},"queen-of-e-sport":{"episodes":"230","views":"159K (KakaoPage)","rating":"8.3","status":"Complete"},"villain-hunter":{"episodes":"245","views":"4.1M (KakaoPage)","rating":"9.5","status":"Complete"},"became-trash-in-dark-fantasy":{"episodes":"1,086","views":"57.2M (KakaoPage)","rating":"9.9","status":"Ongoing"},"ruined-idol-life":{"episodes":"300","views":"2.6M (KakaoPage)","rating":"9.9","status":"Complete"},"escaped-genius-mage":{"episodes":"227","views":"92K (KakaoPage)","rating":"9.7","status":"Complete"},"tamed-the-greatest-boss":{"episodes":"100","views":"15K (KakaoPage)","rating":"9.1","status":"Complete"},"debut-or-die":{"episodes":"644 (28 vols)","views":"730M (KakaoPage)","rating":"10.0","status":"Complete"},"lovely-runner":{"episodes":"104","views":"13.3M (KakaoPage)","rating":"9.9","status":"Complete"},"the-villainess-is-a-marionette":{"episodes":"210","views":"77.3M (KakaoPage)","rating":"9.9","status":"Complete"},"idol-who-never-fails":{"episodes":"455","views":"15.2M (KakaoPage)","rating":"10.0","status":"Complete"},"lydias-great-escape":{"episodes":"220","views":"26.6M (KakaoPage)","rating":"9.9","status":"Complete"},"extras-replay":{"episodes":"1,681","views":"39.3M (KakaoPage)","rating":"10.0","status":"Ongoing"},"hey-villain":{"episodes":"186","views":"18.4M (KakaoPage)","rating":"9.9","status":"Complete"},"knight-living-as-a-lady":{"en":1,"episodes":"172","status":"Complete","syn":"A knight killed by a trusted subordinate wakes three years later as a noblewoman of the enemy empire. She must live as a lady among her former enemies while she uncovers why her homeland fell."},"return-of-8th-class-mage":{"episodes":"341","views":"47.3M (KakaoPage)","rating":"9.8","status":"Complete","syn":"The first 8th-circle mage in history is betrayed by the emperor and the friend he served. He uses time magic to go back 30 years and take his life back."},"roxana":{"episodes":"267","views":"100M (KakaoPage)","rating":"10.0","status":"Complete"},"seiren":{"episodes":"320","views":"100M (KakaoPage)","rating":"10.0","status":"Complete"},"the-intensity-of-hate":{"episodes":"167","views":"796K (KakaoPage)","rating":"10.0","status":"Complete"}};
+  // Numbers from public KakaoPage pages (episodes, views, rating, status) + Ridibooks e-book volume counts, checked 2026-11-26 (platform-numbers.csv). Knight episodes from company file. en:1 = company English translation of ch.1-10 at text/en/slug.json.
+  // 2026-12-02: KakaoPage could not be read from here. Talent: 14 vols, complete (cover). Necromancer: 203 episodes in 8 vols, complete (Ridibooks / Mr.Blue pages). Views and rating TBC.
+  MORE['not-that-kind-of-talent']={episodes:'14 vols',status:'Complete'};
+  MORE['seoul-station-necromancer']={episodes:'203 (8 vols)',status:'Complete',syn:'A player who cleared another world returns to Seoul as a necromancer, starting with a dungeon at a subway station exit.'};
+  TITLES.forEach(function(t,k){var e=MORE[DATA[k][0]];if(e)for(var x in e)t[x]=e[x]});
+  // Views shown as stable milestones (JY 2026-12-01: counts keep growing). Round down to 1/2/5 x 10^n: 36.1M -> 20M+, 730M -> 500M+.
+  function mile(v){var m=String(v).match(/^([\d.,]+)\s*([KMB]?)(.*)$/);if(!m)return v;var n=parseFloat(m[1].replace(/,/g,''))*({K:1e3,M:1e6,B:1e9}[m[2]]||1);if(!n)return v;
+    var p=Math.pow(10,Math.floor(Math.log10(n))),f=n/p,r=(f>=5?5:f>=2?2:1)*p,u=r>=1e9?[1e9,'B']:r>=1e6?[1e6,'M']:r>=1e3?[1e3,'K']:[1,''];return (r/u[0])+u[1]+'+'+m[3]}
+  TITLES.forEach(function(t){if(t.views)t.views=mile(t.views)});
+  // Licensed country read from the cover edition language (Thai cover = Thailand, Russian cover = Russia), per JY 2026-11-27.
+  var LIC={"became-trash-in-dark-fantasy":"Thailand","commuting-to-the-buddhas-world":"Thailand","debut-or-die":"Thailand","dragon-poor":"Thailand","dungeon-diary":"Thailand","escaped-genius-mage":"Thailand","extras-replay":"Thailand","hey-villain":"Thailand","idol-who-never-fails":"Thailand","lydias-great-escape":"Thailand","my-mom-is-my-constellation":"Thailand","northern-grand-dukes-hamster":"Thailand","queen-of-e-sport":"Thailand","resurrection":"Thailand","return-of-8th-class-mage":"Thailand","ruined-idol-life":"Thailand","second-coming-of-gluttony":"Thailand","tamed-the-greatest-boss":"Thailand","the-leveling-up-mage":"Thailand","villain-hunter":"Thailand","mother-of-the-main-character":"Russia","roxana":"Russia","seiren":"Russia","the-intensity-of-hate":"Russia","the-villainess-is-a-marionette":"Russia"};
+  TITLES.forEach(function(t,k){var c=LIC[DATA[k][0]];if(c&&!t.licensed){t.licensed=c;t.rights=t.rights||(c+' edition licensed')}});
+  // Signed deals from the Desktop sheet 해외 판권 현황_251104.xlsx (2026-11-27), for titles the cover check above misses. Deals marked 논의중 there are left out.
+  var LIC2={"not-that-kind-of-talent":"Thailand, Taiwan","seoul-station-necromancer":"Thailand","the-secret-life-of-physician-hong":"English","the-lords-lady":"English","shadowy-ruler-lady":"Russia (novel, webtoon)","became-trash-in-dark-fantasy":"Thailand, English","after-the-exam-farmer":"Thailand, English","pet-lady-in-waiting":"Thailand (webtoon), Russia, English","road-to-stardom":"Thailand","dinner-of-the-returned-hero":"Thailand","knight-living-as-a-lady":"Russia, English, France","one-night-rule":"English","second-coming-of-gluttony":"Thailand, English","dungeon-diary":"Thailand, English","dragon-poor":"Thailand, English"};
+  // English editions of gluttony, dungeon-diary, dragon-poor: Wuxiaworld (Desktop sheet WUXIAWORLD_KOR TITLE LIST.xlsx).
+  TITLES.forEach(function(t,k){var c=LIC2[DATA[k][0]];if(c){t.licensed=c;if(!t.rights||DATA[k][0]==='knight-living-as-a-lady')t.rights=c+' editions licensed'}});
+  // Banner: fill the empty right side of each slide with the title's numbers and buttons.
+  [].forEach.call(track.children,function(s){var m=(s.getAttribute('href')||'').match(/#title-(\d+)/),t=m&&TITLES[+m[1]-1];if(!t)return;
+    var p=s.querySelector('p');if(p&&/TBC/.test(p.innerHTML))p.innerHTML=[t.genre,t.status].filter(Boolean).join(' · ');
+    var rows=[['Views',t.views],['Episodes',t.episodes],['Rating',t.rating&&t.rating+' / 10'],['Licensed',t.licensed]].filter(function(r){return r[1]});
+    var d=document.createElement('dl');d.className='smeta';d.innerHTML=rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>'}).join('');
+    var c=document.createElement('span');c.className='scta';c.textContent='View details →';
+    p.parentNode.appendChild(d);p.parentNode.appendChild(c)});
+  // Public KakaoPage title pages (free episodes are read there, not copied here).
+  var KAKAO={"the-secret-life-of-physician-hong":"https://page.kakao.com/content/62390181","return-of-8th-class-mage":"https://page.kakao.com/content/49543429","lydias-great-escape":"https://page.kakao.com/content/52232059","extras-replay":"https://page.kakao.com/content/54399895","hey-villain":"https://page.kakao.com/content/52814110","one-night-rule":"https://page.kakao.com/content/51187485","the-lords-lady":"https://page.kakao.com/content/46981280","dinner-of-the-returned-hero":"https://page.kakao.com/content/56334174","my-girl-bong-soon":"https://page.kakao.com/content/49110183","pet-lady-in-waiting":"https://page.kakao.com/content/50677555","crown-princes-marriage-proposal":"https://page.kakao.com/content/55557519","my-pretty-friend":"https://page.kakao.com/content/55060274","road-to-stardom":"https://page.kakao.com/content/50952489","after-the-exam-farmer":"https://page.kakao.com/content/57650140","shadowy-ruler-lady":"https://page.kakao.com/content/54315704","mother-of-the-main-character":"https://page.kakao.com/content/53939645","northern-grand-dukes-hamster":"https://page.kakao.com/content/63888358","resurrection":"https://page.kakao.com/content/52332367","my-mom-is-my-constellation":"https://page.kakao.com/content/53920316","lout-of-counts-family":"https://page.kakao.com/content/51863028","second-coming-of-gluttony":"https://page.kakao.com/content/50219568","dungeon-diary":"https://page.kakao.com/content/48013163","dragon-poor":"https://page.kakao.com/content/49445413","the-leveling-up-mage":"https://page.kakao.com/content/58685994","commuting-to-the-buddhas-world":"https://page.kakao.com/content/57791819","queen-of-e-sport":"https://page.kakao.com/content/57660644","villain-hunter":"https://page.kakao.com/content/57791676","became-trash-in-dark-fantasy":"https://page.kakao.com/content/58218457","ruined-idol-life":"https://page.kakao.com/content/60571833","escaped-genius-mage":"https://page.kakao.com/content/61611291","tamed-the-greatest-boss":"https://page.kakao.com/content/64483497","debut-or-die":"https://page.kakao.com/content/56325530","lovely-runner":"https://page.kakao.com/content/54141894","the-villainess-is-a-marionette":"https://page.kakao.com/content/52099606","idol-who-never-fails":"https://page.kakao.com/content/58990277","seiren":"https://page.kakao.com/content/55391838"};
+  TITLES.forEach(function(t,k){t.kakao=KAKAO[DATA[k][0]]||''});
+  // Where each title is serialized (JY 2026-12-01). KakaoPage from KAKAO above, Ridibooks from platform-numbers.csv, Naver Series link from JY.
+  var WEBNOVEL={"one-night-rule":"https://www.webnovel.com/book/37554395400077005","the-lords-lady":"https://www.webnovel.com/book/37554402700077205","pet-lady-in-waiting":"https://www.webnovel.com/book/37554410108985305","crown-princes-marriage-proposal":"https://www.webnovel.com/book/37554588500078705","the-secret-life-of-physician-hong":"https://www.webnovel.com/book/37554434400077605","dinner-of-the-returned-hero":"https://www.webnovel.com/book/37554776008987705"};
+  var RIDI=["seoul-station-necromancer","the-secret-life-of-physician-hong","one-night-rule", "the-lords-lady", "dinner-of-the-returned-hero", "my-girl-bong-soon", "my-pretty-friend", "after-the-exam-farmer", "shadowy-ruler-lady", "mother-of-the-main-character", "northern-grand-dukes-hamster", "resurrection", "my-mom-is-my-constellation", "lout-of-counts-family", "second-coming-of-gluttony", "dungeon-diary", "dragon-poor", "the-leveling-up-mage", "commuting-to-the-buddhas-world", "queen-of-e-sport", "villain-hunter", "ruined-idol-life", "escaped-genius-mage", "tamed-the-greatest-boss", "debut-or-die", "idol-who-never-fails"],NAVER={'knight-living-as-a-lady':'https://novel.naver.com/webnovel/list?novelId=623311'};
+  TITLES.forEach(function(t,k){var sl=DATA[k][0],pl=[];if(t.kakao||/KakaoPage/.test(t.views||''))pl.push('KakaoPage');if(NAVER[sl]){pl.push('Naver Series');t.naver=NAVER[sl]}if(RIDI.indexOf(sl)>=0)pl.push('Ridibooks');if(WEBNOVEL[sl]){pl.push('Webnovel (English)');t.webnovel=WEBNOVEL[sl]}t.platform=pl.join(', ')});
+  // Public site: English translations are not published (English-edition rights), so readers get the Korean original only.
+  TITLES.forEach(function(t){delete t.en});
+  // Korean original ch.1-10 at text/slug.json
+  ['one-night-rule','the-lords-lady','dinner-of-the-returned-hero','my-girl-bong-soon','crown-princes-marriage-proposal','my-pretty-friend','road-to-stardom','knight-living-as-a-lady','resurrection','became-trash-in-dark-fantasy','my-mom-is-my-constellation'].forEach(function(sl){TITLES.forEach(function(t,k){if(DATA[k][0]===sl)t.ko=1})});
+  // Formats (JY 2026-12-02: overseas, comics and prose are separate markets, so the top menu splits by format first).
+  // Every title here has a Korean web novel (KakaoPage/Naver/Ridibooks pages in platform-numbers.csv). Webtoon only where a company source shows one:
+  // lovely-runner (webtoon adaptation), shadowy-ruler-lady (Russian webtoon deal), pet-lady-in-waiting (Thai webtoon deal), lout-of-counts-family (JY, 2026-12-02).
+  // 2026-12-02 JY: leave the Webtoons list empty for now and show 'Coming soon'. Candidates once confirmed: lout-of-counts-family, lovely-runner, shadowy-ruler-lady, pet-lady-in-waiting.
+  // 2026-12-02 15:04 JY: these two have webtoons; the webtoon rights are sold to Russia only so far.
+  var WEBTOON=['mother-of-the-main-character','shadowy-ruler-lady'];
+  TITLES.forEach(function(t,k){if(WEBTOON.indexOf(DATA[k][0])>=0){t.licensed='Russia (novel, webtoon)';t.rights='Russian novel and webtoon editions licensed. Webtoon rights open in all other territories.'}});
+  TITLES.forEach(function(t,k){t.formats=['Web Novel'].concat(WEBTOON.indexOf(DATA[k][0])>=0?['Webtoon']:[])});
+  var FMT='';
+  var grid=document.getElementById('grid'),tabs=document.querySelectorAll('#tabs button');
+  function bg(t){return t.img?"url('"+t.img+"')":''}
+  // Pinned first in a genre tab (JY 2026-12-01: Lovely Runner always on top in Romance).
+  var PIN={'Romance':'lovely-runner','Fantasy':'lout-of-counts-family'};
+  function fill(filter){var h='',ord=TITLES.map(function(t,k){return k}),pk=DATA.findIndex(function(d){return d[0]===PIN[filter]});if(pk>=0)ord=[pk].concat(ord.filter(function(k){return k!==pk}));ord.forEach(function(k){var t=TITLES[k];
+    if(FMT&&t.formats.indexOf(FMT)<0)return;
+    if(filter&&filter!==t.genre&&filter!==t.format)return;
+    var st=function(i,l,v){return '<div>'+i+'<b>'+l+'</b> '+(v||TBC)+'</div>'};
+    h+='<article class="row"><a href="#title-'+(k+1)+'" class="cover" aria-label="'+(t.title||'Title')+' details" style="--c:'+t.c+';background-image:'+bg(t)+'"></a><div>'+'<h3><a href="#title-'+(k+1)+'">'+(t.title||'English title '+TBC)+'</a></h3>'+'<div class="chips">'+(t.genre?'<span>'+t.genre+'</span>':'')+(t.formats.indexOf('Webtoon')>=0?'<span>Novel + Webtoon</span>':'')+(t.fmtShort?'<span>'+t.fmtShort+'</span>':'')+(t.status?'<span>'+t.status+'</span>':'')+'</div>'+'<div class="stats">'+st('<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>','Views',t.views)+st('<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="m12 2 3 6.9 7.5.6-5.7 5 1.7 7.4L12 18l-6.5 3.9 1.7-7.4-5.7-5 7.5-.6z"/></svg>','Rating',t.rating?t.rating+' / 10':'')+st('<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>','Episodes',t.episodes)+st('<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>','Status',t.status)+st('<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>','Licensed',t.licensed)+st('<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M11 18h2"/></svg>','Platform',t.platform)+'</div>'+'<div class="acts">'+(t.en||t.ko?'<a class="btn pri" href="#read-'+(k+1)+'"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/></svg>Read first 10 chapters</a>':'')+(t.kakao?'<a class="btn" href="'+t.kakao+'" target="_blank" rel="noopener">Read on KakaoPage ↗</a>':'')+(t.naver?'<a class="btn" href="'+t.naver+'" target="_blank" rel="noopener">Read on Naver Series ↗</a>':'')+(t.webnovel?'<a class="btn" href="'+t.webnovel+'" target="_blank" rel="noopener">Read in English on Webnovel ↗</a>':'')+'<a class="btn" href="#title-'+(k+1)+'">Details</a></div>'+'</div></article>'});
+    grid.innerHTML=h||'<p>No titles in this category yet.</p>'}
+  // No "All" tab (removed 2026-11-30 at JY's request): the list starts with every title; clicking the selected tab again shows everything.
+  tabs.forEach(function(b){b.onclick=function(){var on=b.getAttribute('aria-selected')!=='true';tabs.forEach(function(x){x.setAttribute('aria-selected',on&&x===b)});fill(on?b.textContent:'')}});
+  fill('');
+  function tabShow(){tabs.forEach(function(b){var g=b.textContent;b.style.display=TITLES.some(function(t){return (t.genre===g||t.format===g)&&(!FMT||t.formats.indexOf(FMT)>=0)})?'':'none'});
+    document.getElementById('tabs').style.gridTemplateColumns='repeat('+[].filter.call(tabs,function(b){return b.style.display!=='none'}).length+',1fr)'}
+  tabShow();
+  // Top menu: #novels / #webtoons show one format; genre tabs then narrow it down.
+  function setFmt(f){FMT=f;tabs.forEach(function(x){x.setAttribute('aria-selected',false)});tabShow();fill('');
+    var h=document.getElementById('fmtHead');h.hidden=!f;
+    var soon=f==='Webtoon'&&!TITLES.some(function(t){return t.formats.indexOf('Webtoon')>=0});
+    document.getElementById('tabs').style.display=soon?'none':'';
+    if(soon){document.getElementById('fmtTitle').innerHTML='Webtoons';grid.innerHTML='<div class="soon"><b>Coming soon</b><p>Our webtoon catalogue is being prepared. For webtoon rights in the meantime, write to <a href="mailto:11mgment@gmail.com?subject=Webtoon%20rights">11mgment@gmail.com</a>.</p></div>'}
+    else if(f)document.getElementById('fmtTitle').innerHTML=(f==='Webtoon'?'Webtoons':'Web Novels')+'<small>'+TITLES.filter(function(t){return t.formats.indexOf(f)>=0}).length+' titles</small>';
+    document.querySelectorAll('nav a[data-fmt]').forEach(function(a){a.classList.toggle('on',a.dataset.fmt===f)})}
+  function fmtRoute(){var h=location.hash;if(h==='#novels'||h==='#webtoons'){setFmt(h==='#novels'?'Web Novel':'Webtoon');document.getElementById('list').scrollIntoView()}else if(h==='#list'&&FMT)setFmt('')}
+  addEventListener('hashchange',fmtRoute);fmtRoute();
+  // About facts from the data above
+  document.getElementById('fTitles').textContent=TITLES.length;
+  document.getElementById('fLic').textContent=TITLES.filter(function(t){return t.licensed}).length;
+  document.getElementById('copyMail').onclick=function(){var b=this;try{navigator.clipboard.writeText('11mgment@gmail.com').then(function(){b.textContent='Copied'},function(){b.textContent='11mgment@gmail.com'})}catch(e){b.textContent='11mgment@gmail.com'}};
+  // detail view
+  var D=document.getElementById('detail'),lastY=0;
+  function show(k){var t=TITLES[k];if(!t)return hide();
+    if(!D.classList.contains('on'))lastY=scrollY;
+    var dc=document.getElementById('dCover');dc.style.setProperty('--c',t.c);dc.style.backgroundImage=bg(t);
+    document.getElementById('dTags').innerHTML=t.formats.map(function(f){return '<span>'+f+'</span>'}).join('')+(t.genre?'<span>'+t.genre+'</span>':'');
+    document.getElementById('dTitle').innerHTML=t.title||'English title '+TBC;
+    var rows=[['Format',t.fmtText||t.format||TBC],['Genre',t.genre||TBC],['Episodes',t.episodes||TBC],['Views',t.views||TBC],['Rating',t.rating?t.rating+' / 10 (KakaoPage)':TBC],['Status',t.status||TBC],['Platform',t.platform||TBC],['Rights',t.rights||TBC]];
+    document.getElementById('dList').innerHTML=rows.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'}).join('');
+    var dr=document.getElementById('dRead');dr.href='#read-'+(k+1);dr.style.display=t.en||t.ko?'':'none';document.getElementById('dSyn').innerHTML=t.syn||'Short English synopsis '+TBC;
+    D.classList.add('on');D.scrollTop=0;document.body.style.overflow='hidden';document.getElementById('back').focus()}
+  function hide(){if(!D.classList.contains('on'))return;D.classList.remove('on');document.body.style.overflow='';scrollTo(0,lastY)}
+  // reader (#read-N): Korean original, chapters 1-10. TEXT[slug] = ['chapter 1 html', ...] when manuscripts arrive.
+  var TEXT={},R=document.getElementById('reader');
+  function esc(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+  var LANG='en';
+  function load(k,c){var sl=DATA[k][0],key=LANG+'/'+sl;if(TEXT[key])return chap(k,c);
+    document.getElementById('rText').innerHTML='<p>Loading…</p>';
+    fetch(LANG==='en'?'text/en/'+sl+'.json':'text/'+sl+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+      TEXT[key]=d.map(function(ch){return (ch.title?'<h2>'+esc(ch.title)+'</h2>':'')+ch.text.split(/\n\s*\n/).map(function(p){return '<p>'+esc(p).replace(/\n/g,'<br>')+'</p>'}).join('')});chap(k,c)})
+    .catch(function(){TEXT[key]=[];chap(k,c)})}
+  function chap(k,c){var t=TITLES[k],arr=TEXT[LANG+'/'+DATA[k][0]]||[];
+    [].forEach.call(document.getElementById('rChs').children,function(b,j){b.setAttribute('aria-current',j===c)});
+    document.getElementById('rText').innerHTML=arr[c]||'<p>Chapter '+(c+1)+' '+TBC+'</p>'}
+  function read(k){var t=TITLES[k];if(!t)return;if(!R.classList.contains('on'))lastY=scrollY;
+    document.getElementById('rTitle').innerHTML=t.title||'English title '+TBC;
+    var h='';for(var c=0;c<10;c++)h+='<button data-c="'+c+'">Ch. '+(c+1)+'</button>';
+    var chs=document.getElementById('rChs');chs.innerHTML=h;chs.onclick=function(e){if(e.target.dataset.c){load(k,+e.target.dataset.c);R.scrollTop=0}};
+    LANG=t.en?'en':'ko';
+    function langs(){var L=document.getElementById('rLang');L.innerHTML=(t.en&&t.ko)?'<button data-l="en" aria-current="'+(LANG==='en')+'">English</button><button data-l="ko" lang="ko" aria-current="'+(LANG==='ko')+'">한국어 원문</button>':'';L.style.display=(t.en&&t.ko)?'':'none';
+      document.getElementById('rNote').textContent=LANG==='en'?'Free preview: chapters 1 to 10 in English translation.':'Free preview: chapters 1 to 10 in the original Korean.';
+      document.getElementById('rText').lang=LANG}
+    document.getElementById('rLang').onclick=function(e){if(e.target.dataset.l){LANG=e.target.dataset.l;langs();var cur=[].findIndex.call(chs.children,function(b){return b.getAttribute('aria-current')==='true'});load(k,cur<0?0:cur)}};
+    langs();load(k,0);R.classList.add('on');R.scrollTop=0;document.body.style.overflow='hidden';document.getElementById('rBack').focus()}
+  function unread(){if(!R.classList.contains('on'))return;R.classList.remove('on');document.body.style.overflow='';scrollTo(0,lastY)}
+  document.getElementById('rBack').onclick=function(){history.length>1&&/^#read-/.test(location.hash)?history.back():(location.hash='list')};
+  function route(){var m=location.hash.match(/^#title-(\d+)$/),r=location.hash.match(/^#read-(\d+)$/);r?(hide(),read(+r[1]-1)):(unread(),m?show(+m[1]-1):(hide(),document.body.style.overflow=''))}
+  // SEO 2026-12-01: each title view (#title-N, #read-N) sets its own tab title and description. Uses only the site's own data (genre, licensed).
+  var BASE_T=document.title,mD=document.querySelector('meta[name="description"]'),BASE_D=mD?mD.content:'';
+  function seo(){var m=location.hash.match(/^#(?:title|read)-(\d+)$/),t=m&&TITLES[+m[1]-1];
+    if(!t||!t.title){document.title=BASE_T;if(mD)mD.content=BASE_D;return}
+    var g=t.genre==='Rom-Fantasy'?'romance fantasy':t.genre==='BL'?'BL':(t.genre||'').toLowerCase();
+    document.title=t.title+' | '+(t.genre?t.genre.replace('Rom-Fantasy','Romance Fantasy')+' | ':'')+'Eleven Management';
+    var d=t.title+': Korean '+(g?g+' ':'')+'title represented by Eleven Management. ';
+    d+=t.licensed?'Already licensed: '+t.licensed+'. Ask us about other territories.':'Ask us about available territories.';
+    if(mD)mD.content=d}
+  addEventListener('hashchange',seo);seo();
+  addEventListener('hashchange',route);
+  document.getElementById('back').onclick=function(){history.length>1&&/^#title-/.test(location.hash)?history.back():(location.hash='list')};
+  document.getElementById('dReq').onclick=function(){hide();history.replaceState(null,'','#contact');document.getElementById('contact').scrollIntoView()};
+  addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(R.classList.contains('on'))document.getElementById('rBack').click();else if(D.classList.contains('on'))document.getElementById('back').click()});
+  route();
+  var tp=document.querySelector('.top');addEventListener('scroll',function(){tp.classList.toggle('on',scrollY>400)},{passive:true});
+})();
+</script>
+</body>
+</html>
