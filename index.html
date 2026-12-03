@@ -422,7 +422,7 @@ nav a.on{color:var(--sky);text-decoration:underline;text-underline-offset:6px}
       <h2>Synopsis</h2>
       <p id="dSyn"></p>
       <div class="dkw" id="dKw"></div>
-      <a class="req" href="#contact" id="dReq">Request rights information</a> <a class="btn pri" id="dRead" href="#">Read first 10 chapters</a>
+      <a class="btn pri" id="dRead" href="#">Read first 10 chapters</a>
     </div>
   </div>
 </div>
@@ -688,7 +688,6 @@ nav a.on{color:var(--sky);text-decoration:underline;text-underline-offset:6px}
   function openContact(){var c=document.getElementById('contact');c.classList.add('open');c.scrollIntoView()}
   document.querySelectorAll('a[href="#contact"]').forEach(function(a){if(a.id!=='dReq')a.addEventListener('click',function(){setTimeout(openContact,0)})});
   if(location.hash==='#contact')openContact();
-  document.getElementById('dReq').onclick=function(){hide();history.replaceState(null,'','#contact');openContact()};
   addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(R.classList.contains('on'))document.getElementById('rBack').click();else if(D.classList.contains('on'))document.getElementById('back').click()});
   route();
   var tp=document.querySelector('.top');addEventListener('scroll',function(){tp.classList.toggle('on',scrollY>400)},{passive:true});
