@@ -318,6 +318,7 @@ nav a:hover{color:var(--sky)}
 /* 2026-12-02 JY: photo-like sky (Nike Seoul run feel). sky-hero.jpg is generated in-house (no stock photo); clouds gather at the bottom. */
 .hero{background:#1E7FC8 url('sky-hero.jpg') center bottom/cover no-repeat;padding:44px 0 40px}
 .hero .dots button{background:rgba(255,255,255,.75);box-shadow:0 0 0 1px rgba(30,100,160,.35)}.hero .dots button[aria-current="true"]{background:var(--sky);box-shadow:none}
+.fmthead[hidden]{display:none}
 .fmthead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 18px}
 .fmthead h2{margin:0;font-size:26px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
 .fmthead h2 small{font-size:14px;font-weight:500;color:var(--txt);margin-left:10px;letter-spacing:0}
@@ -642,7 +643,7 @@ nav a.on{color:var(--sky);text-decoration:underline;text-underline-offset:6px}
     var dc=document.getElementById('dCover');dc.style.setProperty('--c',t.c);dc.style.backgroundImage=bg(t);
     document.getElementById('dTags').innerHTML=t.formats.map(function(f){return '<span>'+f+'</span>'}).join('')+(t.genre?'<span>'+t.genre+'</span>':'');
     document.getElementById('dTitle').innerHTML=t.title||'English title '+TBC;
-    var rows=[['Format',t.fmtText||t.format||TBC],['Genre',t.genre||TBC],['Episodes',t.episodes||TBC],['Views / Rating',vr(t)],['Status',t.status||TBC],['Platform',t.platform||TBC],['Rights',t.rights||TBC]].filter(function(r){return r[1]});
+    var rows=[['Format',t.fmtText||t.format||TBC],['Genre',t.genre||TBC],['Episodes',t.episodes||TBC],['Views / Rating',vr(t)],['Status',t.status||TBC],['Platform',t.platform||TBC],['Rights',t.rights]].filter(function(r){return r[1]});
     document.getElementById('dList').innerHTML=rows.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'}).join('');
     var dr=document.getElementById('dRead');dr.href='#read-'+(k+1);dr.style.display=t.en||t.ko?'':'none';document.getElementById('dSyn').innerHTML=t.syn||'Short English synopsis '+TBC;document.getElementById('dKw').innerHTML=(t.kw||[]).map(function(w){return '<span>#'+w+'</span>'}).join('');
     D.classList.add('on');D.scrollTop=0;document.body.style.overflow='hidden';document.getElementById('back').focus()}
