@@ -121,7 +121,9 @@ nav a:hover{text-decoration:underline;text-underline-offset:6px}
 .dl dt,.dl dd{margin:0;padding:12px 4px;border-bottom:1px solid var(--line)}
 .dl dt{color:var(--ink);font-weight:700}
 .dinfo h2{font-size:16px;color:var(--ink);margin:0 0 8px}
-.dinfo p{margin:0 0 24px}
+.dinfo p{margin:0 0 16px}
+.dkw{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 24px}
+.dkw span{background:var(--line);color:var(--ink);font-size:12px;padding:3px 9px;border-radius:999px}
 .req{display:inline-block;background:var(--dark);color:var(--onDark);padding:13px 26px;font-weight:700}
 @media (max-width:760px){.dbody{grid-template-columns:1fr;gap:24px;padding-top:24px;padding-bottom:56px}.dcover{max-width:240px;margin:0 auto}.dinfo h1{font-size:24px}.dl{grid-template-columns:110px 1fr}}
 
@@ -350,6 +352,7 @@ nav a.on{color:var(--sky);text-decoration:underline;text-underline-offset:6px}
       <dl class="dl" id="dList"></dl>
       <h2>Synopsis</h2>
       <p id="dSyn"></p>
+      <div class="dkw" id="dKw"></div>
       <a class="req" href="#contact" id="dReq">Request rights information</a> <a class="btn pri" id="dRead" href="#">Read first 10 chapters</a>
     </div>
   </div>
@@ -484,6 +487,55 @@ nav a.on{color:var(--sky);text-decoration:underline;text-underline-offset:6px}
   var WEBTOON=['mother-of-the-main-character','shadowy-ruler-lady'];
   TITLES.forEach(function(t,k){if(WEBTOON.indexOf(DATA[k][0])>=0){t.licensed='Russia (novel, webtoon)';t.rights='Russian novel and webtoon editions licensed. Webtoon rights open in all other territories.'}});
   TITLES.forEach(function(t,k){t.formats=['Web Novel'].concat(WEBTOON.indexOf(DATA[k][0])>=0?['Webtoon']:[])});
+  // 2026-12-03 (JY): synopses written in our own words from each title's KakaoPage description (Ridibooks / MangaUpdates where Kakao has none). Keywords from KakaoPage hashtags where given, otherwise from the story.
+  var SYN={
+   'debut-or-die':["A civil-service exam taker in his fourth year wakes up in a stranger's body, three years in the past. A status window then gives him an ultimatum: debut as an idol or die. With no talent for it and a past of selling idol gossip, he has to survive the industry from the inside.",'Possession, Regression, Idol, Status window, Entertainment industry'],
+   'lout-of-counts-family':["A man wakes up inside a novel as the young master of a count's family, a notorious lout who is beaten half to death in the opening chapters. Refusing to live out that role, he quietly gathers hidden powers, protects the people around him and reshapes the story before its wars arrive.",'Transmigration, Noble family, Misunderstanding, Found family, Hidden powers'],
+   'the-villainess-is-a-marionette':["Princess Kayena is the empire's most beautiful woman and its most hated, a pawn her tyrant brother uses on his way to the throne before her mad husband kills her. Then a new soul wakes in her body and offers the brother a deal: she will make him emperor, and in return he will give her freedom.",'Villainess, Possession, Imperial court, Political schemes, Survival'],
+   'roxana':["She wakes up inside a dark reverse-harem novel as the sister of its villainous second lead. Then her father kidnaps the heroine's older brother and brings him home as a new toy, sealing her family's ruin. To dodge her death flag she decides to protect him in secret, and expects him to repay her later.",'Possession, Villainess, Death flag, Family revenge, Dark romance'],
+   'seiren':["Aria proposes a contract marriage to the heir of House Valentine, a boy rumored to have sold his soul to a devil, to protect him and herself. She promises a divorce in ten years. He tears up that clause, and the boy who once signed so easily grows into a devil duke who has no intention of letting her go.",'Contract marriage, Family, Healing, Grand duke, Slow burn'],
+   'the-intensity-of-hate':["Some villainesses have no tragic backstory. Rita was simply born selfish and wicked. Using forbidden magic she steals the body of Lady Bertha Alberhart, a count's daughter, and sets out to see what games she can play with such a beautiful, noble life.",'Villainess, Femme fatale, Body swap, Revenge, Amoral heroine'],
+   'hey-villain':["Reborn as a slum child and used as a lab subject, she escapes and builds a quiet life, only to learn she is an extra living next door to the heroine of a dark reverse-harem novel. When the story's most dangerous man, the king of the underworld, collapses wounded on her doorstep instead of the heroine's, she nudges him away: wrong house.",'Transmigration, Extra, Obsessive male lead, Underworld, Comedy'],
+   'knight-living-as-a-lady':[null,'Body swap, Female knight, Enemy empire, Revenge, Court intrigue'],
+   'lydias-great-escape':["After dying while fleeing a stalker, she is reborn into a novel as a girl born into impossible wealth. Then she realizes her younger brother is the budding psychopath villain who will one day kill her. Her plan is to hand him over to the heroine and run, until her brother kills the heroine first.",'Transmigration, Psychopath male lead, Escape, Adopted heroine, Dark comedy'],
+   'return-of-8th-class-mage':[null,'Regression, Revenge, Mage, Genius, Artifacts'],
+   'extras-replay':["After clearing the final chapter of a notoriously hard game, a player wakes up inside it as a nameless extra. But this extra carries an off-the-charts, unmeasurable EX rank. Using everything he knows as a veteran player, he rewrites the story from the academy up.",'Game world, Possession, Academy, Veteran player, Hero'],
+   'idol-who-never-fails':["He gave up being an idol after a hit audition show buried him in hate comments. Given a second chance at the moment he quit, he decides that if he is going to have regrets, he will at least try first, and this time he knows exactly how the industry works.",'Regression, Idol, Audition show, System, Genius'],
+   'second-coming-of-gluttony':["A gambling addict who threw away his family and the woman who loved him gets a second chance in another world, and fails there too, crushed by powers far beyond him. Then he returns from the dead as the Son of Gluttony, determined to live this life differently.",'Regression, Second chance, Other world, Growth, Redemption'],
+   'the-leveling-up-mage':["While other mages study spells and grind for years to reach the next tier, he buys skills and hunts monsters for experience. He is the only mage in the world who levels up.",'Leveling system, Mage, Skills, Monster hunting, Overpowered'],
+   'resurrection':["Resurrection: to bring back to life. A doctor carries his skills onto the battlefield, where every decision he makes means a life saved or lost, and sets out to save everyone he can.",'Medical, Doctor, War, Battlefield, Life and death'],
+   'commuting-to-the-buddhas-world':["Office worker Jeong Do-yun meets a monster called Klesha, a living form of worldly desire, and is drafted to cut such monsters down on Buddha's orders. His daily commute becomes a journey across the Ten Realms, where gods wage war and the myths of Buddhism unfold beyond the cycle of rebirth.",'Buddhist mythology, Modern fantasy, Gods, Office worker, Ten Realms'],
+   'queen-of-e-sport':["Su-yeong knows nothing about games, but her boyfriend is obsessed with them. Out of spite she starts playing herself, and soon she is the one carrying the team.",'Esports, Gaming, Romantic comedy, Female gamer, Rising star'],
+   'villain-hunter':["Crime never sleeps in the city, while the law is slow and full of holes. One man starts cleaning up its trash in ways even more ruthless than the criminals, and it is deeply satisfying to watch.",'Vigilante, Crime, Modern action, Revenge, Antihero'],
+   'dungeon-diary':["They were born in the labyrinth and raised on monster milk, and when these descendants of humanity came back with strange powers, people called them Dungeon Babies. Kim Jin-woo was born in the deepest labyrinth of all. He never wanted to be strong, only to live, and he rises from the lowest digger to king of the labyrinth.",'Dungeon, Labyrinth, Survival, Growth, Monsters'],
+   'became-trash-in-dark-fantasy':["His character was a hopeless build that could never reach an ending, and when he tried to delete it the game refused. He wakes up in a swamp as that ruined character, in a dark age heading toward the end of the world, and must find a way home.",'Game world, Possession, Dark fantasy, Apocalypse, Underdog'],
+   'ruined-idol-life':["Lim Hyun-sung, a self-made restaurant legend, is murdered and wakes up, guided by a mysterious system, in the body of an idol whose group has failed for five years. Can a chef's touch save a doomed idol career?",'Possession, System, Idol, Cooking, Growth'],
+   'my-mom-is-my-constellation':["He regresses after dying, but that is not the shocking part. His mother, who died long ago, is now a constellation sponsoring him, and her first gift is a Korean breakfast set.",'Regression, Constellation, Family, Mother and son, Hunter'],
+   'escaped-genius-mage':["He wakes up as a supporting character in the novel he wrote himself. To get revenge he first has to break out of prison, but that should not be a problem: the character he possessed has the greatest talent in history.",'Possession, Author in the story, Prison break, Revenge, Apocalypse'],
+   'tamed-the-greatest-boss':["Yu-jin stumbles on a legendary boss and fights just to survive, only to learn it is protected by administrator rights and can never be defeated. So instead of beating it, he decides to tame it.",'Tamer, Boss monster, Survival, Growth, Game system'],
+   'dragon-poor':["Dropped into another world, he is assigned the class of dragon knight in a world that has magic, spirits and monsters but no dragons. Just as things look hopeless, a voice in his head promises to guide him until he is truly worthy.",'Other world, Dragon knight, System, Growth, Overpowered'],
+   'northern-grand-dukes-hamster':["After an accident he wakes up inside a novel he dropped halfway through, as a hamster that never appeared in it. A system tells him to raise his miracle score to escape death, so the tiny hamster sets out to bring miracles to the cold northern grand duke.",'BL, Transmigration, Hamster, Grand duke, Sweet romance'],
+   'lovely-runner':[null,'Time slip, Idol, Fan and star, Second chance, TV drama original'],
+   'shadowy-ruler-lady':["She wakes up in a reverse-harem novel as the heroine's only little sister. She uses the heroine's devotion to drive off the original male lead, who only ever hurt her sister, and then every other male lead candidate starts trying to win the little sister over first.",'Possession, Sisters, Power behind the throne, Reverse harem, Comedy'],
+   'mother-of-the-main-character':["After three years of devoted fangirling over the novel's male lead, she is caught by his father, the tyrant Duke Hades Rubermont, who cannot believe how far she has gone. Moved by her persistence, he lets her stay, and she ends up becoming a mother to the boy she adored.",'Transmigration, Fan, Tyrant duke, Found family, Child-rearing'],
+   'one-night-rule':["Ji-hee, a dating expert, boldly proposes one night to Seo-gang, a top star and a famous player. What begins as curiosity turns into something more, and a sharp battle of wits starts between two people who think they know every rule of romance.",'Contemporary romance, Top star, One night stand, Battle of wits, Steamy'],
+   'the-lords-lady':["Empress Leia von Kailos Arje loved power and attention more than anything, even as the emperor ignored her. Only after losing her family and everything else did she let go of him, and then she died. She opens her eyes twenty years in the past.",'Regression, Empress, Second chance, Imperial court, Redemption'],
+   'dinner-of-the-returned-hero':["Kyung-ho saves the spirit world from a demon invasion and returns to Earth after ten years, only to find Earth under the same attack. All he wanted was to run a restaurant with his mother. Can he protect the world and still serve dinner?",'Returned hero, Restaurant, Spirits, Demon invasion, Family'],
+   'my-girl-bong-soon':["Ko Bong-soon meets the boy who bullied her for years at a school reunion, fourteen years later, and ends up as his personal assistant. She is plotting revenge when he makes her an indecent proposal, and she finds herself drawn to him, body first and then heart.",'Contemporary romance, Enemies to lovers, Boss and assistant, Steamy, Revenge'],
+   'pet-lady-in-waiting':["Raised for twenty years as a stand-in for her half-sister, a mute girl is rescued by Max Warren, commander of the enemy army, and taken in as his maid. He becomes her whole reason to live. But when she finally asks whether she is only his pet, his hesitation tells her the answer.",'Dark romance, Mute heroine, Master and maid, Obsession, Angst'],
+   'crown-princes-marriage-proposal':["Korea's crown prince, Lee Si-jun, makes a public proposal to a woman he refuses to name. Star reporter Choi Ri-jin chases the scoop, and when the prince appears right in front of her she learns the woman in his proposal is her.",'Royal romance, Crown prince, Reporter, Contract relationship, Romantic comedy'],
+   'my-pretty-friend':["After thirteen years of one-sided love for her best friend, she decides to end the friendship and spends one night with him. Then the tables turn, and he asks whether they should try again to see if it was only the alcohol.",'Friends to lovers, Unrequited love, Contemporary romance, Steamy, Second chance'],
+   'road-to-stardom':["A top star is never made by walking a path of flowers. Through talent and sheer effort a young actor works his way up through film, broadcasting and music, to become a star in his own right.",'Actor, Genius, Hard work, Entertainment industry, Singer'],
+   'after-the-exam-farmer':["Eun-su just wanted to play games after the university entrance exam, but he wakes up as a farmer inside one. While he settles into farm life a quest has him upgrade a scarecrow, and his great success brings a surprising new housemate.",'BL, Game world, Farming, Healing, Living together'],
+   'not-that-kind-of-talent':["Everyone believes Deon Hardt is a brilliant, battle-crazed commander who never loses. In truth he is a sickly man who coughs up blood at the slightest shock. The weaker he looks, the more people misread him as a hidden master held back by a curse.",'Misunderstanding, Comedy, Frail hero, Demon commander, Double life'],
+   'seoul-station-necromancer':[null,'Raid, Necromancer, Overpowered, System, Returnee'],
+   'dio':[null,'Game fantasy, Genius, Gods, System, Mutant'],
+   'become-a-star':[null,'Actor, Past lives, Genius, Entertainment industry, Growth'],
+   'the-secret-life-of-physician-hong':[null,'Historical romance, Joseon, Cross-dressing, Physician, King']
+  };
+  TITLES.forEach(function(t,k){var s=SYN[DATA[k][0]];if(!s)return;if(s[0])t.syn=s[0];t.kw=s[1].split(', ')});
+  // 2026-12-03 JY: Format reads E-Chapter, E-book, Physical book for every title.
+  TITLES.forEach(function(t){t.fmtText='E-Chapter, E-book, Physical book'});
   var FMT='';
   var grid=document.getElementById('grid'),tabs=document.querySelectorAll('#tabs button');
   function bg(t){return t.img?"url('"+t.img+"')":''}
@@ -522,7 +574,7 @@ nav a.on{color:var(--sky);text-decoration:underline;text-underline-offset:6px}
     document.getElementById('dTitle').innerHTML=t.title||'English title '+TBC;
     var rows=[['Format',t.fmtText||t.format||TBC],['Genre',t.genre||TBC],['Episodes',t.episodes||TBC],['Views',t.views||TBC],['Status',t.status||TBC],['Platform',t.platform||TBC],['Rights',t.rights||TBC]];
     document.getElementById('dList').innerHTML=rows.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'}).join('');
-    var dr=document.getElementById('dRead');dr.href='#read-'+(k+1);dr.style.display=t.en||t.ko?'':'none';document.getElementById('dSyn').innerHTML=t.syn||'Short English synopsis '+TBC;
+    var dr=document.getElementById('dRead');dr.href='#read-'+(k+1);dr.style.display=t.en||t.ko?'':'none';document.getElementById('dSyn').innerHTML=t.syn||'Short English synopsis '+TBC;document.getElementById('dKw').innerHTML=(t.kw||[]).map(function(w){return '<span>#'+w+'</span>'}).join('');
     D.classList.add('on');D.scrollTop=0;document.body.style.overflow='hidden';document.getElementById('back').focus()}
   function hide(){if(!D.classList.contains('on'))return;D.classList.remove('on');document.body.style.overflow='';scrollTo(0,lastY)}
   // reader (#read-N): Korean original, chapters 1-10. TEXT[slug] = ['chapter 1 html', ...] when manuscripts arrive.
