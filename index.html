@@ -269,7 +269,6 @@ nav a.on{color:var(--sky);text-decoration:underline;text-underline-offset:6px}
       <li><a href="#novels" data-fmt="Web Novel">Web Novels</a></li>
       <li><a href="#webtoons" data-fmt="Webtoon">Webtoons</a></li>
       <li><a href="news.html">News</a></li>
-      <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul></nav>
     <form class="search" role="search" onsubmit="return false">
@@ -308,29 +307,6 @@ nav a.on{color:var(--sky);text-decoration:underline;text-underline-offset:6px}
       <button role="tab" aria-selected="false">BL</button>
     </div>
     <div class="rows" id="grid"></div>
-  </div>
-</section>
-
-<section class="about" id="about">
-  <div class="in about-in">
-    <div>
-      <p class="eyebrow">About us</p>
-      <h2>Korean stories, licensed to the world.</h2>
-    </div>
-    <div class="about-body">
-      <p class="lead">Eleven Management is a Korean rights agency for web novels and webtoons. We work between Korean authors, platforms and publishers on one side and publishers abroad on the other, and we manage each deal on behalf of the rights holder.</p>
-      <p>Alongside licensing, we run lectures and support programs that help Korean content reach overseas readers.</p>
-      <div class="facts">
-        <div><b id="fTitles">38</b><span>Titles in our catalogue</span></div>
-        <div><b id="fLic">0</b><span>Titles already licensed abroad</span></div>
-        <div><b>5</b><span>Markets: Thailand, Russia, Taiwan, English, France</span></div>
-      </div>
-      <ul class="does">
-        <li><b>Title scouting</b>Titles matched to your market and list</li>
-        <li><b>Deals</b>Offers, negotiation and contracts</li>
-        <li><b>After signing</b>Materials, approvals, invoicing and royalties</li>
-      </ul>
-    </div>
   </div>
 </section>
 
@@ -524,8 +500,6 @@ nav a.on{color:var(--sky);text-decoration:underline;text-underline-offset:6px}
   function fmtRoute(){var h=location.hash;if(h==='#novels'||h==='#webtoons'){setFmt(h==='#novels'?'Web Novel':'Webtoon');document.getElementById('list').scrollIntoView()}else if(h==='#list'&&FMT)setFmt('')}
   addEventListener('hashchange',fmtRoute);fmtRoute();
   // About facts from the data above
-  document.getElementById('fTitles').textContent=TITLES.length;
-  document.getElementById('fLic').textContent=TITLES.filter(function(t){return t.licensed}).length;
   document.getElementById('copyMail').onclick=function(){var b=this;try{navigator.clipboard.writeText('11mgment@gmail.com').then(function(){b.textContent='Copied'},function(){b.textContent='11mgment@gmail.com'})}catch(e){b.textContent='11mgment@gmail.com'}};
   // detail view
   var D=document.getElementById('detail'),lastY=0;
