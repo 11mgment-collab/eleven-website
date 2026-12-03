@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://eleven-website.netlify.app/sitemap.xml
+Sitemap: https://eleven-rights.kr/sitemap.xml
