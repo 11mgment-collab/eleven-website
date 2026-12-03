@@ -203,6 +203,8 @@ footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .cta{padding:96px 0 88px;background:#FAF8F5;border-top:1px solid var(--line)}
 .cta-h{margin:0 0 56px;font-size:clamp(40px,7vw,88px);line-height:1;letter-spacing:-.04em;font-weight:600;color:var(--ink)}
 .cta-h em{font-style:normal;color:var(--accent)}
+/* 2026-12-03 JY: contact hidden on the main page; shown only via the Contact menu / rights button */
+.cta{display:none}.cta.open{display:block}
 .cta-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
 .cta-grid>div{padding:24px 28px 28px 0}
 .cta-grid>div+div{padding-left:28px;border-left:1px solid var(--line)}
@@ -550,7 +552,10 @@ nav a.on{color:var(--sky);text-decoration:underline;text-underline-offset:6px}
   addEventListener('hashchange',seo);seo();
   addEventListener('hashchange',route);
   document.getElementById('back').onclick=function(){history.length>1&&/^#title-/.test(location.hash)?history.back():(location.hash='list')};
-  document.getElementById('dReq').onclick=function(){hide();history.replaceState(null,'','#contact');document.getElementById('contact').scrollIntoView()};
+  function openContact(){var c=document.getElementById('contact');c.classList.add('open');c.scrollIntoView()}
+  document.querySelectorAll('a[href="#contact"]').forEach(function(a){if(a.id!=='dReq')a.addEventListener('click',function(){setTimeout(openContact,0)})});
+  if(location.hash==='#contact')openContact();
+  document.getElementById('dReq').onclick=function(){hide();history.replaceState(null,'','#contact');openContact()};
   addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(R.classList.contains('on'))document.getElementById('rBack').click();else if(D.classList.contains('on'))document.getElementById('back').click()});
   route();
   var tp=document.querySelector('.top');addEventListener('scroll',function(){tp.classList.toggle('on',scrollY>400)},{passive:true});
