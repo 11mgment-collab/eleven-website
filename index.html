@@ -603,6 +603,9 @@ nav a.on{color:var(--sky);text-decoration:underline;text-underline-offset:6px}
    'the-secret-life-of-physician-hong':[null,'Historical romance, Joseon, Cross-dressing, Physician, King']
   };
   TITLES.forEach(function(t,k){var s=SYN[DATA[k][0]];if(!s)return;if(s[0])t.syn=s[0];t.kw=s[1].split(', ')});
+  // 2026-12-03 (JY): age rating of the KakaoPage web novel edition (search-result label: no label = all ages). Naver-only titles (knight-living-as-a-lady, not-that-kind-of-talent) unchecked, so the row is hidden.
+  var AGE15=["one-night-rule", "my-girl-bong-soon", "pet-lady-in-waiting", "my-pretty-friend", "after-the-exam-farmer", "northern-grand-dukes-hamster", "second-coming-of-gluttony", "villain-hunter", "the-intensity-of-hate", "roxana"];
+  TITLES.forEach(function(t,k){var sl=DATA[k][0];if(sl==='knight-living-as-a-lady'||sl==='not-that-kind-of-talent')return;t.age=AGE15.indexOf(sl)>=0?'15+':'All ages'});
   // 2026-12-03 JY: Format reads E-Chapter, E-book, Physical book for every title.
   TITLES.forEach(function(t){t.fmtText='E-Chapter, E-book, Physical book'});
   var FMT='';
@@ -643,7 +646,7 @@ nav a.on{color:var(--sky);text-decoration:underline;text-underline-offset:6px}
     var dc=document.getElementById('dCover');dc.style.setProperty('--c',t.c);dc.style.backgroundImage=bg(t);
     document.getElementById('dTags').innerHTML=t.formats.map(function(f){return '<span>'+f+'</span>'}).join('')+(t.genre?'<span>'+t.genre+'</span>':'');
     document.getElementById('dTitle').innerHTML=t.title||'English title '+TBC;
-    var rows=[['Format',t.fmtText||t.format||TBC],['Genre',t.genre||TBC],['Episodes',t.episodes||TBC],['Views / Rating',vr(t)],['Status',t.status||TBC],['Platform',t.platform||TBC],['Rights',t.rights]].filter(function(r){return r[1]});
+    var rows=[['Format',t.fmtText||t.format||TBC],['Genre',t.genre||TBC],['Age rating',t.age],['Episodes',t.episodes||TBC],['Views / Rating',vr(t)],['Status',t.status||TBC],['Platform',t.platform||TBC],['Rights',t.rights]].filter(function(r){return r[1]});
     document.getElementById('dList').innerHTML=rows.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'}).join('');
     var dr=document.getElementById('dRead');dr.href='#read-'+(k+1);dr.style.display=t.en||t.ko?'':'none';document.getElementById('dSyn').innerHTML=t.syn||'Short English synopsis '+TBC;document.getElementById('dKw').innerHTML=(t.kw||[]).map(function(w){return '<span>#'+w+'</span>'}).join('');
     D.classList.add('on');D.scrollTop=0;document.body.style.overflow='hidden';document.getElementById('back').focus()}
